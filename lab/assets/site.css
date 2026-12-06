@@ -84,3 +84,7 @@ body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 .media-grid.media-grid-stacked{grid-template-columns:minmax(0,1fr)}
 .media-grid-stacked img{aspect-ratio:auto;height:auto}
 .video .featured-animation{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px}
+.mentor-portraits{margin-top:16px;max-width:720px}
+.mentor-portraits img{height:190px;aspect-ratio:auto;object-fit:contain;background:#fff}
+.mentor-portraits figcaption{padding:8px 12px 12px;text-align:center}
+@media(max-width:520px){.mentor-portraits{grid-template-columns:1fr}}
