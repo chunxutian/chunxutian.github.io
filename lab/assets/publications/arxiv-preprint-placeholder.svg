@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 216" role="img" aria-labelledby="title">
+  <title id="title">arXiv preprint placeholder</title>
+  <rect x="1" y="1" width="174" height="214" rx="10" fill="#fff8f7" stroke="#e6c3bf" stroke-width="2"/>
+  <path d="M23 48h130" stroke="#ad2024" stroke-width="4"/>
+  <text x="88" y="109" fill="#ad2024" font-family="Arial,sans-serif" font-size="45" font-weight="700" text-anchor="middle">arXiv</text>
+  <text x="88" y="150" fill="#322529" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">Preprint</text>
+</svg>
