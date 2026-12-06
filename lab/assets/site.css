@@ -82,7 +82,8 @@ body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 .publication-mark--dark{background:#102b3d}
 .publication-mark--dark .publication-art{padding:7px}
 .publication-mark--wide{background:#fff;border:1px solid var(--line)}
-.media-grid.media-grid-stacked{grid-template-columns:minmax(0,1fr)}
+.media-grid.media-grid-stacked{grid-template-columns:minmax(0,1fr);width:min(72%,760px);margin-inline:auto}
+@media(max-width:620px){.media-grid.media-grid-stacked{width:100%}}
 .media-grid-stacked img{aspect-ratio:auto;height:auto}
 .video .featured-animation{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px}
 .mentor-portraits{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin-top:16px}
