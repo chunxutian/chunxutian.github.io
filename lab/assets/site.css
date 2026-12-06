@@ -36,8 +36,9 @@ body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 @media(max-width:650px){.hero h1{overflow-wrap:break-word}.brand>span{min-width:0}}
 
 .leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.person-card{grid-template-columns:clamp(80px,12vw,145px) minmax(0,1fr);gap:16px;align-items:start}
-.person-card img{aspect-ratio:4/5;object-position:center 25%}
+:root{--leadership-portrait-width:clamp(80px,12vw,145px)}
+.person-card{grid-template-columns:var(--leadership-portrait-width) minmax(0,1fr);gap:16px;align-items:start}
+.person-card img,.mentor-portraits img{aspect-ratio:4/5;object-position:center 25%}
 .person-card h3,.person-card h4{margin:0;font-size:1.14rem}
 .person-card .person-role{margin:.25rem 0;color:var(--ink);font-weight:700}
 .person-card .person-affiliation{margin:.25rem 0 .55rem}
@@ -84,7 +85,7 @@ body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 .media-grid.media-grid-stacked{grid-template-columns:minmax(0,1fr)}
 .media-grid-stacked img{aspect-ratio:auto;height:auto}
 .video .featured-animation{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px}
-.mentor-portraits{margin-top:16px;max-width:720px}
-.mentor-portraits img{height:190px;aspect-ratio:auto;object-fit:contain;background:#fff}
-.mentor-portraits figcaption{padding:8px 12px 12px;text-align:center}
-@media(max-width:520px){.mentor-portraits{grid-template-columns:1fr}}
+.mentor-portraits{display:flex;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
+.mentor-portraits figure{width:var(--leadership-portrait-width);border:0}
+.mentor-portraits img{height:auto;object-fit:cover;border-radius:8px}
+.mentor-portraits figcaption{padding:6px 0 0;text-align:center;overflow-wrap:anywhere}
