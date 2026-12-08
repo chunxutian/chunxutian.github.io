@@ -90,3 +90,9 @@ body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 .mentor-portraits figure{width:var(--leadership-portrait-width);border:0}
 .mentor-portraits img{height:auto;object-fit:cover;border-radius:8px}
 .mentor-portraits figcaption{padding:6px 0 0;text-align:center;overflow-wrap:anywhere}
+.member-scholar{display:inline-block;margin-top:.35rem;font-size:.88rem}
+.member-publications{margin-top:.5rem;font-size:.88rem}
+.member-publications summary{cursor:pointer;color:var(--ink);font-weight:650}
+.member-publications ul{margin:.4rem 0 0;padding-inline-start:1.25rem}
+.member-publications li+li{margin-top:.3rem}
+.member-pub-meta{display:block;margin-top:.1rem;color:var(--muted)}

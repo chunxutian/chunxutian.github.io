@@ -4,6 +4,12 @@ function navigate() {
   let key = location.hash.slice(1);
   const target = document.getElementById(key) || document.getElementById('home');
   const page = target.closest('.page') || pages[0];
+  if (target.matches('.pub') && target.hidden) {
+    query.value = '';
+    type.value = '';
+    year.value = '';
+    filterPubs();
+  }
   pages.forEach(section => { section.hidden = section !== page; });
   nav.forEach(link => {
     if (link.dataset.nav === page.id) link.setAttribute('aria-current', 'page');
