@@ -50,6 +50,7 @@ body{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 
 .pub:not([hidden]):has(.publication-art){display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:18px}
 .publication-art{display:block;width:88px;height:108px;object-fit:contain;object-position:center top}
+.pub[data-type="patent"] .publication-art{object-fit:cover}
 .publication-details{min-width:0;overflow-wrap:anywhere}
 @media(max-width:520px){
   .pub:not([hidden]):has(.publication-art){grid-template-columns:58px minmax(0,1fr);gap:12px}
