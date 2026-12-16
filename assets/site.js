@@ -40,6 +40,85 @@ function filterPubs() {
   });
   document.getElementById('pub-count').textContent = shown ? shown + (shown === 1 ? ' research output' : ' research outputs') : 'No matching research outputs';
 }
+// Build independent links so searching Publications never hides a member's papers.
+function renderMemberPapers() {
+  const headings = document.querySelectorAll('#team .roster-heading h4, #team .person-card h4');
+  const normalize = name => name.toLowerCase().replace(/[.*†‡]/g, '').trim().replace(/\s+/g, ' ');
+  const aliases = new Map();
+  const papers = new Map();
+  for (const heading of headings) {
+    const name = normalize(heading.textContent);
+    if (papers.has(name)) continue;
+    papers.set(name, []);
+    const parts = name.split(' ');
+    const last = parts.pop();
+    const initials = parts.map(part => part[0]).join(' ');
+    for (const key of [name, initials + ' ' + last]) {
+      // Never assign an ambiguous abbreviation to both students.
+      aliases.set(key, aliases.has(key) && aliases.get(key) !== name ? null : name);
+    }
+  }
+
+  const entries = [...document.querySelectorAll('#publications .pub[id]')]
+    .filter(entry => ['journal', 'conference', 'preprint'].includes(entry.dataset.type))
+    .sort((a, b) => Number(b.dataset.year) - Number(a.dataset.year));
+  const versions = new Map();
+  for (const entry of entries) {
+    if (entry.dataset.type === 'preprint') continue;
+    const link = entry.querySelector('.publication-details a[href^="#"]');
+    const preprint = link && document.getElementById(link.hash.slice(1));
+    if (preprint?.dataset.type === 'preprint') versions.set(preprint, entry);
+  }
+  for (const entry of entries) {
+    const authors = entry.querySelector('.publication-details h3 + p')?.cloneNode(true);
+    if (!authors) continue;
+    authors.querySelectorAll('[data-author]').forEach(el => el.replaceWith(el.dataset.author));
+    const paper = versions.get(entry) || entry;
+    for (const author of authors.textContent.split(/\s*(?:[,;&]|\band\b)\s*/i)) {
+      const list = papers.get(aliases.get(normalize(author)));
+      if (list && !list.includes(paper)) list.push(paper);
+    }
+  }
+
+  function paperLink(entry, label) {
+    const link = document.createElement('a');
+    link.href = '#' + entry.id;
+    link.textContent = label;
+    return link;
+  }
+  for (const heading of headings) {
+    const host = heading.closest('.roster-details') || heading.parentElement;
+    host.querySelector('[data-member-papers]')?.remove();
+    const list = papers.get(normalize(heading.textContent));
+    if (!list.length) continue;
+    const panel = document.createElement('details');
+    panel.className = 'member-publications';
+    panel.dataset.memberPapers = '';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Publications (' + list.length + ')';
+    const ul = document.createElement('ul');
+    for (const entry of list) {
+      const details = entry.querySelector('.publication-details');
+      const item = document.createElement('li');
+      const meta = document.createElement('span');
+      meta.className = 'member-pub-meta';
+      const preprint = entry.dataset.type === 'preprint';
+      const venue = details.querySelector('.publication-venue')?.textContent ||
+        (preprint ? details.querySelector('p + p')?.textContent.split(' ')[0] : '');
+      const status = preprint ? 'Preprint' :
+        (/\baccepted\b/i.test(details.querySelector('p + p')?.textContent) ? 'Accepted' : '');
+      meta.textContent = [venue, entry.dataset.year, status].filter(Boolean).join(' · ');
+      for (const [version, published] of versions) {
+        if (published === entry) meta.append(' · ', paperLink(version, 'Preprint'));
+      }
+      item.append(paperLink(entry, details.querySelector('h3').textContent), meta);
+      ul.append(item);
+    }
+    panel.append(summary, ul);
+    host.insertBefore(panel, host.querySelector('[data-member-patents]'));
+  }
+}
+renderMemberPapers();
 query.addEventListener('input', filterPubs);
 type.addEventListener('change', filterPubs);
 year.addEventListener('change', filterPubs);
