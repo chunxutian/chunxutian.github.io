@@ -37,7 +37,7 @@
   "Lab News": "实验室动态",
   "On December 21, Fudan University and Qitai Group signed an agreement and inaugurated a joint laboratory for specialized safety and emergency equipment in Shanghai.": "12月21日，复旦大学与琪泰集团在上海签约共建特种安全应急装备技术校企联合实验室，并举行揭牌仪式。",
   "On December 21, Fudan University and Qitai Group signed an agreement and unveiled the University–Industry Joint Laboratory for Specialized Safety and Emergency Equipment Technology at Bay Valley in Shanghai. Chunxu Tian was appointed director. The partners plan to develop and test cold-weather rescue equipment in Huai’an County, Hebei Province.": "12月21日，复旦大学与琪泰集团在上海湾谷科技园举行签约揭牌仪式，共建特种安全应急装备技术校企联合实验室。田春旭受聘担任联合实验室主任。双方将依托河北省怀安县的冰雪环境和装备制造产业基础，联合研发和测试寒区应急救援装备。",
-  "Full report (PDF, in Chinese)": "查看图文报道（PDF）",
+  "Read on WeChat": "阅读微信原文",
   "Representatives of Fudan University and Qitai Group unveil the joint laboratory plaque": "复旦大学与琪泰集团代表共同为联合实验室揭牌",
   "Front view of the bipedal wheeled robot with both arms raised": "双足轮式机器人抬起双臂的正面照",
   "Bipedal Wheeled Robot ↗": "双足轮式智能机器人 ↗",
