@@ -497,7 +497,8 @@ html:not(.js) .mir #menu{display:flex;flex-wrap:wrap}
 .mir #robot-manipulation-demos .media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mir #robot-manipulation-demos .media-grid img{aspect-ratio:1.8;object-fit:contain;background:white}
 .mir #robot-manipulation-demos figcaption{line-height:1.45}
-.mir .prototype-photo img{width:100%;height:auto;aspect-ratio:1.3;object-fit:cover;object-position:50% 18%;border-radius:10px}
+.mir .prototype-photo img{width:100%;height:auto;aspect-ratio:9/8;object-fit:cover;object-position:50% 25%;border-radius:10px}
+@media(min-width:941px){html:lang(zh) .mir .prototype-photo img{aspect-ratio:4/3;object-position:50% 18%}}
 .mir .prototype-photo figcaption a{margin-left:0;font-weight:600;text-decoration:none}
 .mir .prototype-photo figcaption a:hover{text-decoration:underline}
 .mir #wheel-legged-demo video{aspect-ratio:1600/842}
