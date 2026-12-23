@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" role="img" aria-labelledby="title">
+  <title id="title">Fudan MIR Lab</title>
+  <g fill="#003B73" fill-rule="evenodd">
+    <path d="M8 307V13H84Q96 13 105 22L228 135 353 13H433V307H347V117L249 213Q224 236 199 213L94 115V307Z M62 58a19 19 0 1 0 38 0 19 19 0 1 0-38 0 M206 178a19 19 0 1 0 38 0 19 19 0 1 0-38 0"/>
+    <path fill="#A20019" d="M457 64a56 56 0 0 1 112 0V256a56 56 0 0 1-112 0Z M494 61a19 19 0 1 0 38 0 19 19 0 1 0-38 0 M494 259a19 19 0 1 0 38 0 19 19 0 1 0-38 0"/>
+    <path d="M593 307V13H802C942 13 942 193 821 211L912 307H799L705 211H676V307Z M675 83V145H786a31 31 0 0 0 0-62Z"/>
+  </g>
+</svg>
