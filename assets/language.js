@@ -505,6 +505,8 @@
   "Ongoing": "在研项目",
   "Completed": "已结束项目",
   "Collaboration": "合作研究",
+  "Development of Intelligent Robotic Equipment for Cold Regions and a Performance Testing Center": "寒区智能应用机器人装备及性能测试中心技术开发",
+  "Hebei Qitai Investment Group Co., Ltd.": "河北琪泰投资集团有限公司",
   "Adaptive Assistance Control for a Flexible Hip Exoskeleton During Variable-Speed Walking": "变速行走中柔性髋关节外骨骼的自适应助力控制",
   "Principal Investigator": "负责人",
   "Cooperative Robotic System for Container Lashing in Smart Ports": "智慧港口集装箱绑扎协作机器人系统",
